@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Week 1 · Data preparation and EDA</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark"><img src="assets/cat-logo.png" alt=""></span>KSE · ML Bioinformatics</a>
+    <nav class="site-nav" aria-label="Main navigation"><a href="index.html">Course</a><a href="weeks.html">Weeks</a><a href="multimodal.html">Competition</a><a href="test.html">Test</a><a href="resources.html">Resources</a><a href="http://13.61.19.240/" target="_blank" rel="noopener">Live leaderboard</a></nav>
+  </header>
+  <main class="page-shell">
+    <section class="page-intro"><p class="eyebrow">Week 01 · practical foundations</p><h1>Data preparation and EDA</h1><p class="lede">Before fitting a model, we need to understand what one row and one column mean, where missing values came from, and whether the biological design creates hidden structure.</p><div class="meta-row"><span class="meta-pill">BladderBatch</span><span class="meta-pill">UCI mice protein</span><span class="meta-pill">Data preparation</span></div><img class="week-feature-image" src="assets/weeks/week01.jpg" alt="Mouse used to introduce biological data" loading="lazy"></section>
+
+    <section class="section">
+      <div class="section-heading"><div><p class="kicker">This week</p><h2>Four useful entry points</h2></div><p>Use the same order every time.</p></div>
+      <div class="card-grid">
+        <article class="card resource-card"><div class="resource-icon">01</div><h3>Lecture</h3><p>Introduction to machine learning in the life sciences and the role of biological context.</p><a class="card-link" href="slides/week1/Lecture_01_Machine_Learning_in_Biosciences.pdf">Open rendered slides →</a><a class="card-link" href="downloads/week1/Lecture_01_Machine_Learning_in_Biosciences.pptx" download>Download PowerPoint</a></article>
+        <article class="card resource-card"><div class="resource-icon">02</div><h3>Rendered notebook</h3><p>Follow the complete bladder-expression preparation workflow in the browser.</p><a class="card-link" href="notebooks/week1.html">Open notebook preview →</a></article>
+        <article class="card resource-card"><div class="resource-icon">03</div><h3>Editable notebook</h3><p>Download the notebook and run the practical in the course uv environment.</p><a class="card-link" href="downloads/week1/Practical_01_Bladderbatch_Data_to_ML_Ready.ipynb" download>Download .ipynb →</a></article>
+        <article class="card resource-card"><div class="resource-icon">04</div><h3>Report and homework</h3><p>Answer the questions and use the universal data-preparation checklist.</p><a class="card-link" href="downloads/week1/REPORT_TEMPLATE.ipynb" download>Download report template →</a></article>
+      </div>
+    </section>
+
+    <section class="section split">
+      <div class="card"><p class="kicker">Learning objectives</p><h2>What you should be able to do</h2><ul class="check-list"><li>Explain the experimental unit and the meaning of rows and columns.</li><li>Detect pseudo-missing values, duplicated measurements and unclear identifiers.</li><li>Transpose biological data into a scikit-learn-compatible matrix.</li><li>Describe what can and cannot be concluded from an exploratory plot.</li></ul></div>
+      <div class="note"><strong>Setup</strong><br><br>From the repository root, run:<br><br><code>uv sync --extra cpu</code><br><br>Then launch JupyterLab/you IDE and open the editable notebook.</div>
+    </section>
+  <section class="week-navigation" aria-label="Week navigation"><span class="week-nav-placeholder"></span><a class="week-nav-home" href="weeks.html">All weeks</a><a class="week-nav-link" href="week2.html">Week 02 &rarr;</a></section>
+  </main>
+  <footer class="footer"><div class="page-shell footer-inner"><a href="index.html">← Back to course</a><span>Week 1 · Data preparation and EDA</span></div></footer>
+</body>
+</html>
