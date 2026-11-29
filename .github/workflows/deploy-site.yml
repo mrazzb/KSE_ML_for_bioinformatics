@@ -2,7 +2,7 @@ name: Deploy course site
 
 on:
   push:
-    branches: [master]
+    branches: [site-deployment]
   workflow_dispatch:
 
 permissions:
