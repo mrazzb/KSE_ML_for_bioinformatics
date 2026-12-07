@@ -23,14 +23,14 @@ const quizQuestions = [
       ["a", "The ratio of correctly classified pixels to all image pixels."],
       ["b", "The overlap between a predicted bounding box and a ground-truth bounding box."],
       ["c", "The number of convolutional filters used by the detector."],
-      ["d", "The correlation between image brightness and object count."]
+      ["d", "I dont know."]
     ],
     correct: "b",
     explanation: "IoU is the area of intersection divided by the area of union of two boxes. It measures how closely a predicted localization matches the annotated object.",
     feedback: {
       a: "Pixel accuracy evaluates segmentation or pixel classification, not bounding-box overlap.",
       c: "The number of filters describes model architecture and does not measure localization quality.",
-      d: "Thats bad. Brightness and object count may be biologically related, but they are not the definition of IoU."
+      d: "Thats bad."
     }
   },
   {
@@ -38,16 +38,16 @@ const quizQuestions = [
     question: "Why can an LSTM preserve useful information over longer sequences than a basic recurrent neural network?",
     options: [
       ["a", "It replaces all sequential computation with a fixed PCA projection."],
-      ["b", "It uses gated updates that regulate what information is forgotten, stored, and exposed."],
+      ["b", " It removes the need for a loss function during training."],
       ["c", "It guarantees that every token receives the same hidden-state vector."],
-      ["d", "It removes the need for a loss function during training."]
+      ["d", "It uses gated updates that regulate what information is forgotten, stored, and exposed."]
     ],
-    correct: "b",
+    correct: "d",
     explanation: "LSTM forget, input, and output gates control information flow through the cell state and hidden state. This helps preserve useful information during long sequences.",
     feedback: {
       a: "PCA is a dimensionality-reduction method and does not provide the recurrent memory mechanism of an LSTM.",
       c: "LSTM hidden states are input- and history-dependent; the same vector is not assigned to every token.",
-      d: "LSTMs still require a task-specific loss function and gradient-based training."
+      b: "LSTMs still require a task-specific loss function and gradient-based training."
     }
   },
   {
@@ -91,7 +91,7 @@ const quizQuestions = [
       ["a", "Early fusion combines feature representations before prediction, whereas late fusion combines outputs from separate modality-specific models."],
       ["b", "Early fusion can only use images, whereas late fusion can only use gene-expression data."],
       ["c", "Late fusion requires all modalities to have identical numbers of input features."],
-      ["d", "Early fusion does not require labels, whereas late fusion always uses unsupervised learning."]
+      ["d", "XGboost"]
     ],
     correct: "a",
     explanation: "Early fusion combines modality features before prediction. Late fusion trains separate modality-specific predictors and combines their probabilities or decisions at the end.",
@@ -187,8 +187,8 @@ function showSummary() {
   progressBar.style.width = "100%";
   summaryTitle.textContent = `${score} out of ${quizQuestions.length}`;
   summaryText.textContent = score === quizQuestions.length
-    ? "Excellent work. You are ready to move from revision to the practical notebooks."
-    : "Review the feedback above, then try the quiz again or revisit the relevant lecture and practical.";
+    ? "Excellent work. You got a cat."
+    : "Review the feedback above, then try again and suffer";
 }
 
 nextButton.addEventListener("click", () => {
