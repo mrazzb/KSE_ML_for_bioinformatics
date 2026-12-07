@@ -1,0 +1,11 @@
+captured_dishes/
+student_input/*.pt
+student_input/**/*.pt
+student_input/*.onnx
+student_input/**/*.onnx
+student_output/
+generated_artifacts/
+firmware/**/build/
+firmware/**/managed_components/
+firmware/**/sdkconfig
+firmware/**/sdkconfig.old
