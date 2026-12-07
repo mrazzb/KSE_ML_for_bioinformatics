@@ -18,12 +18,19 @@ dependencies = [
     "plotly>=6.0",
     "pubchempy>=1.0.5",
     "scikit-learn>=1.5",
+    "scipy>=1.13",
     "statsmodels>=0.14",
     "seaborn>=0.13.2",
     "torchview>=0.2.6",
     "torch-geometric>=2.7.0",
     "transformers>=4.50",
     "accelerate>=1.0",
+    "bioimageio-core>=0.11.0",
+    "onnxruntime>=1.20",
+    "huggingface-hub>=0.30",
+    "requests>=2.32",
+    "streamlit>=1.45",
+    "timm>=1.0.15",
     "ucimlrepo>=0.0.7",
     "umap-learn>=0.5.6",
     "xgboost>=3.2.0",
@@ -65,6 +72,9 @@ tabpfn = [
 # wheel is not available. Install this extra only after installing MSVC Build Tools.
 mars = [
     "sklearn-contrib-py-earth>=0.1.0",
+]
+week13 = [
+    "admet-ai>=2.0,<3",
 ]
 
 [tool.uv]
