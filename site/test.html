@@ -1,17 +1,62 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Test · KSE ML Bioinformatics</title><link rel="stylesheet" href="styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Preparatory Quiz · KSE ML Bioinformatics</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="site-header">
     <a class="brand" href="index.html"><span class="brand-mark"><img src="assets/cat-logo.png" alt=""></span>KSE · ML Bioinformatics</a>
-    <nav class="site-nav" aria-label="Main navigation"><a href="index.html">Course</a><a href="weeks.html">Weeks</a><a href="multimodal.html">Competition</a><a href="test.html" aria-current="page">Test</a><a href="resources.html">Resources</a><a href="http://13.61.19.240/" target="_blank" rel="noopener">Live leaderboard</a></nav>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="index.html">Course</a>
+      <a href="weeks.html">Weeks</a>
+      <a href="multimodal.html">Competition</a>
+      <a href="test.html" aria-current="page">Test</a>
+      <a href="resources.html">Resources</a>
+      <a href="http://13.61.19.240/" target="_blank" rel="noopener">Live leaderboard</a>
+    </nav>
   </header>
+
   <main class="page-shell">
-    <section class="page-intro"><p class="eyebrow">Course testing</p><h1>Coming soon</h1><p class="lede">This area will contain quizzes, self-check questions and small diagnostic tests for the course.</p></section>
+    <section class="page-intro">
+      <p class="eyebrow">Self-check · Weeks 6–11</p>
+      <h1>Preparatory quiz</h1>
+      <p class="lede">Six quick questions on neural networks, computer vision, sequence models, graphs, QSAR and multimodal fusion.</p>
+    </section>
+
+    <section id="quiz-root" class="quiz-shell" aria-labelledby="quiz-heading">
+      <div class="quiz-status">
+        <span id="quiz-progress">Question 1 of 6</span>
+        <span id="quiz-score">Score: 0</span>
+      </div>
+      <div class="quiz-progress-track" aria-hidden="true"><span id="quiz-progress-bar"></span></div>
+
+      <article class="quiz-card">
+        <p id="quiz-topic" class="quiz-topic"></p>
+        <h2 id="quiz-heading" tabindex="-1"></h2>
+        <div id="quiz-options" class="quiz-options" role="group" aria-labelledby="quiz-heading"></div>
+        <div id="quiz-feedback" class="quiz-feedback" aria-live="polite" hidden></div>
+        <button id="quiz-next" class="button quiz-next" type="button" hidden>Next question</button>
+      </article>
+
+      <article id="quiz-summary" class="quiz-summary" hidden>
+        <p class="eyebrow">Quiz complete</p>
+        <h2 id="quiz-summary-title"></h2>
+        <p id="quiz-summary-text"></p>
+        <button id="quiz-restart" class="button secondary" type="button">Try again</button>
+      </article>
+    </section>
   </main>
-  <footer class="footer"><div class="page-shell footer-inner"><a href="index.html">← Back to course</a><span>Test materials · coming soon</span></div></footer>
+
+  <footer class="footer">
+    <div class="page-shell footer-inner">
+      <a href="index.html">← Back to course</a>
+      <span>Preparatory quiz · practice only</span>
+    </div>
+  </footer>
+
+  <script src="assets/preparatory-quiz.js"></script>
 </body>
 </html>
