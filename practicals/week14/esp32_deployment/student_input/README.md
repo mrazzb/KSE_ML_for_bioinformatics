@@ -1,7 +1,9 @@
 # Student model input
 
-Place your own detector and calibration YAML here, or provide their paths
-directly to `scripts/prepare_student_model.py`:
+The bundle already contains the course checkpoint and a compact calibration
+set. Students only need this folder when they want to substitute their own
+detector and calibration YAML. Place them here, or provide their paths directly
+to `scripts/prepare_student_model.py`:
 
 ```text
 student_input/
