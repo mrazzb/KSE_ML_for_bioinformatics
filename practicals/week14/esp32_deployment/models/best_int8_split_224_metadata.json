@@ -1,0 +1,66 @@
+{
+  "source_checkpoint": "/media/presteuser/0ef4bc7f-ad1a-455c-b8e0-a9983a65b1fd/home/kse/KSE_ML_for_bioinformatics/practicals/week7/best.pt",
+  "calibration_images": 48,
+  "imgsz": 224,
+  "conversion": "int8",
+  "output_layout": "split_boxes_scores",
+  "score_output_scale_factor": 255.0,
+  "nms_in_model": false,
+  "classes": {
+    "0": "colony"
+  },
+  "tflite_path": "/media/presteuser/0ef4bc7f-ad1a-455c-b8e0-a9983a65b1fd/home/kse/KSE_ML_for_bioinformatics/practicals/week7/esp32_compression_artifacts/best_int8_split_224.tflite",
+  "tflite_size_bytes": 2910928,
+  "header_path": "/media/presteuser/0ef4bc7f-ad1a-455c-b8e0-a9983a65b1fd/home/kse/KSE_ML_for_bioinformatics/practicals/week7/esp32_compression_artifacts/best_int8_split_224_model.h",
+  "header_size_bytes": 18193496,
+  "tensor_report": {
+    "input_shapes": [
+      [
+        1,
+        224,
+        224,
+        3
+      ]
+    ],
+    "output_shapes": [
+      [
+        1,
+        4,
+        1029
+      ],
+      [
+        1,
+        1,
+        1029
+      ]
+    ],
+    "input_types": [
+      "<class 'numpy.int8'>"
+    ],
+    "output_types": [
+      "<class 'numpy.int8'>"
+    ],
+    "input_quantization": [
+      {
+        "scale": 0.003860053839161992,
+        "zero_point": -128
+      }
+    ],
+    "output_quantization": [
+      {
+        "scale": 1.2371374368667603,
+        "zero_point": -120
+      },
+      {
+        "scale": 0.922251284122467,
+        "zero_point": -128
+      }
+    ],
+    "output_count": 2,
+    "all_tensor_types": {
+      "<class 'numpy.int8'>": 446,
+      "<class 'numpy.int32'>": 121
+    },
+    "input_output_are_int8": true
+  }
+}

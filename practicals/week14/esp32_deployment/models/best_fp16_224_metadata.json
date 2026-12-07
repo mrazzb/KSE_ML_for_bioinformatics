@@ -1,0 +1,58 @@
+{
+  "source_checkpoint": "/media/presteuser/0ef4bc7f-ad1a-455c-b8e0-a9983a65b1fd/home/kse/KSE_ML_for_bioinformatics/practicals/week7/best.pt",
+  "calibration_images": 48,
+  "imgsz": 224,
+  "conversion": "fp16",
+  "output_layout": "single_combined_tensor",
+  "score_output_scale_factor": 1.0,
+  "nms_in_model": false,
+  "classes": {
+    "0": "colony"
+  },
+  "tflite_path": "/media/presteuser/0ef4bc7f-ad1a-455c-b8e0-a9983a65b1fd/home/kse/KSE_ML_for_bioinformatics/practicals/week7/esp32_compression_artifacts/best_fp16_224.tflite",
+  "tflite_size_bytes": 5297576,
+  "header_path": "/media/presteuser/0ef4bc7f-ad1a-455c-b8e0-a9983a65b1fd/home/kse/KSE_ML_for_bioinformatics/practicals/week7/esp32_compression_artifacts/best_fp16_224_model.h",
+  "header_size_bytes": 33110048,
+  "tensor_report": {
+    "input_shapes": [
+      [
+        1,
+        224,
+        224,
+        3
+      ]
+    ],
+    "output_shapes": [
+      [
+        1,
+        5,
+        1029
+      ]
+    ],
+    "input_types": [
+      "<class 'numpy.float32'>"
+    ],
+    "output_types": [
+      "<class 'numpy.float32'>"
+    ],
+    "input_quantization": [
+      {
+        "scale": 0.0,
+        "zero_point": 0
+      }
+    ],
+    "output_quantization": [
+      {
+        "scale": 0.0,
+        "zero_point": 0
+      }
+    ],
+    "output_count": 1,
+    "all_tensor_types": {
+      "<class 'numpy.float32'>": 523,
+      "<class 'numpy.int32'>": 32,
+      "<class 'numpy.float16'>": 180
+    },
+    "input_output_are_int8": false
+  }
+}

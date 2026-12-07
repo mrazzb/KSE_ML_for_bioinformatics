@@ -1,0 +1,15 @@
+# Student-local inputs and generated conversion outputs
+student_input/*.pt
+student_input/**/*.pt
+student_input/*.onnx
+student_input/**/*.onnx
+student_output/
+
+# ESP-IDF machine-specific files
+firmware/**/build/
+firmware/**/managed_components/
+firmware/**/sdkconfig
+firmware/**/sdkconfig.old
+
+# Generated local diagnostics
+diagnostics/*.png
