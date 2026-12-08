@@ -1,0 +1,11 @@
+# Generated model-conversion artifacts
+exports/*
+!exports/.gitkeep
+!exports/README.md
+
+# Temporary checkpoint copied beside the exporter by older workflows
+scripts/best.pt
+
+# Python caches
+__pycache__/
+*.py[cod]

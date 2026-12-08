@@ -30,7 +30,8 @@ esp32_deployment/
 │   ├── export_yolo11n_esp32.py         # Linux conversion script
 │   ├── diagnose_esp32_pipeline.py      # local board-pipeline check
 │   ├── prepare_student_model.py        # convert/install a student model
-│   └── flash_hardware_test.ps1         # build/flash helper
+│   ├── flash_hardware_test.ps1         # Windows build/flash helper
+│   └── flash_hardware_test.sh          # macOS/Linux build/flash helper
 ├── student_input/                       # local checkpoint/YAML, not committed
 └── diagnostics/                         # generated local overlays
 ```
@@ -67,9 +68,9 @@ source .venv-esp32-export/bin/activate
 python -m pip install -r requirements-esp32-export.txt
 ```
 
-Then run from this directory:
+Then run from this directory on Windows, macOS, or Linux:
 
-```powershell
+```bash
 python scripts/diagnose_esp32_pipeline.py
 ```
 
@@ -95,9 +96,46 @@ multiplies scores by 255 before INT8 conversion.
 
 ## 2. Build and flash the firmware
 
-Install ESP-IDF and open an ESP-IDF terminal so that `idf.py` is available. The
-project declares `esp32-camera` and `esp-tflite-micro` in
-`firmware/esp32_hardware_test/main/idf_component.yml`.
+### Install and activate ESP-IDF
+
+Install ESP-IDF and open an ESP-IDF terminal so that `idf.py` is available.
+The project was tested with ESP-IDF 6.1.1; its managed components require
+ESP-IDF 5.1 or newer. Version 6.1.1 is recommended for a reproducible build.
+Keep both the ESP-IDF and project paths free of spaces.
+
+On macOS and Linux, either open a terminal from ESP-IDF Installation Manager,
+or activate a traditional ESP-IDF checkout in the current shell:
+
+```bash
+. "$HOME/esp/esp-idf/export.sh"
+idf.py --version
+```
+
+The project declares `esp32-camera` and `esp-tflite-micro` in
+`firmware/esp32_hardware_test/main/idf_component.yml`. The first build may
+download managed components and therefore requires internet access.
+
+### Find the serial port
+
+Connect the board with a data-capable USB cable, then list likely ports.
+
+Linux:
+
+```bash
+ls /dev/ttyACM* /dev/ttyUSB* 2>/dev/null
+```
+
+macOS:
+
+```bash
+ls /dev/cu.usbmodem* /dev/cu.usbserial* 2>/dev/null
+```
+
+Typical ports are `/dev/ttyACM0` or `/dev/ttyUSB0` on Linux and
+`/dev/cu.usbmodem1101` or `/dev/cu.usbserial-1401` on macOS. You may omit the
+port and let `idf.py` try automatic detection when only one board is connected.
+
+### Windows PowerShell
 
 From `esp32_deployment`, build and flash with:
 
@@ -108,6 +146,30 @@ From `esp32_deployment`, build and flash with:
 Replace `COM7` with the actual serial port. The script builds the project and
 then calls `idf.py flash`.
 
+### macOS and Linux
+
+Make the helper executable once, then build, flash, and monitor:
+
+```bash
+chmod +x scripts/flash_hardware_test.sh
+./scripts/flash_hardware_test.sh \
+  --port /dev/ttyACM0 \
+  --flash \
+  --monitor
+```
+
+On macOS, replace the port with the detected `/dev/cu.*` value:
+
+```bash
+./scripts/flash_hardware_test.sh \
+  --port /dev/cu.usbmodem1101 \
+  --flash \
+  --monitor
+```
+
+Use `./scripts/flash_hardware_test.sh` for a build only. Add `--no-clean` to
+skip `idf.py set-target esp32s3` on subsequent builds.
+
 If the board does not enter download mode automatically:
 
 1. Hold **BOOT**.
@@ -115,7 +177,17 @@ If the board does not enter download mode automatically:
 3. Release **BOOT**.
 4. Run the command again.
 
-To build manually:
+To build manually on macOS or Linux:
+
+```bash
+cd firmware/esp32_hardware_test
+idf.py set-target esp32s3
+idf.py build
+idf.py -p /dev/ttyACM0 flash
+idf.py -p /dev/ttyACM0 monitor
+```
+
+Use the detected `/dev/cu.*` port on macOS. To build manually on Windows:
 
 ```powershell
 Push-Location .\firmware\esp32_hardware_test
@@ -132,6 +204,11 @@ Exit the serial monitor with `Ctrl+]`.
 
 At startup, the serial log should report successful initialization of the
 button, OLED, camera, and model. The OLED should show `BOARD READY`.
+
+If the last lines are `Model ready` followed by
+`RESULT button=PASS oled=PASS camera=PASS model=PASS`, startup is complete. The
+firmware is waiting for a button press; it is not stuck. The serial monitor is
+expected to remain open until you exit it with `Ctrl+]`.
 
 Press the button once to capture a frame and run inference. The result remains
 on the OLED until the next button press. The serial log reports the inference
@@ -206,6 +283,14 @@ models/best_int8_split_224_metadata.json
 The firmware already includes the header from this directory, so no C++ change
 is needed. Rebuild and flash after installation:
 
+macOS/Linux:
+
+```bash
+./scripts/flash_hardware_test.sh --port /dev/ttyACM0 --flash
+```
+
+Windows PowerShell:
+
 ```powershell
 .\scripts\flash_hardware_test.ps1 -Port COM7 -Flash
 ```
@@ -230,12 +315,28 @@ detection count. A candidate must be checked locally before flashing.
 
 ### `idf.py` is not found
 
-Open an ESP-IDF PowerShell terminal or source the ESP-IDF `export.ps1` script.
+Open an ESP-IDF terminal. On Windows, source the ESP-IDF `export.ps1` script if
+needed. On macOS/Linux with a traditional checkout, run:
+
+```bash
+. "$HOME/esp/esp-idf/export.sh"
+```
+
+### Permission denied opening the serial port on Linux
+
+Add your user to the distribution's serial-port group (commonly `dialout`),
+then log out and back in:
+
+```bash
+sudo usermod -aG dialout "$USER"
+```
+
+Do not run the entire ESP-IDF build as root.
 
 ### `No serial data received`
 
-Close serial monitors, check the COM port, use a data-capable USB cable, and
-repeat the BOOT/EN download-mode sequence.
+Close other serial monitors, verify the selected COM or `/dev/*` port, use a
+data-capable USB cable, and repeat the BOOT/EN download-mode sequence.
 
 ### `AllocateTensors()` fails
 
