@@ -174,7 +174,7 @@ What is objectively the single "best" computer vision model for all biological i
 - a) YOLO.
 - b) ResNet.
 - c) XGBoost.
-- d) CharGPT.
+- d) ChaеGPT.
 
 **Correct Answer**: **all**
 **Explanation**: In bioimaging, model selection is governed by the specific analytical question and data format. Image-level phenotype screening requires whole-image classification (e.g., ResNet, ViT); high-throughput organism or colony counting requires bounding-box detection (e.g., YOLO); and precise morphometric or subcellular measurements require semantic or instance segmentation (e.g., U-Net, Cellpose). Claiming one architecture is universally superior ignores task constraints and experimental design.

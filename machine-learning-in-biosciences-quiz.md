@@ -327,15 +327,15 @@ What is the primary architectural difference between **late fusion** and **joint
 ---
 
 ### Question 24: Probabilistic Multimodal Modeling in Single-Cell Biology
-What key biological and technical challenges are addressed by deep generative models like **totalVI** (CITE-seq) and **MultiVI** (multiome RNA + ATAC)?
+What differs world model from foundational model?
 
-- a) Synthesizing photorealistic whole-slide histology images from clinical text notes.
+- a) Accuracy - world model is more precise.
 
-- b) Jointly modeling distinct measurement distributions (e.g., negative binomial for RNA, mixture models for protein/accessibility) while correcting batch effects and imputing unobserved modalities.
+- b) They are the same in essense, just different names.
 
-- c) Replacing laboratory sequencers by generating synthetic DNA plasmids in vitro.
+- c) Foundational models predict state of **y**, while world model predict system state after action.
 
-- d) Forcing gene-expression counts to strictly follow standard normal Gaussian distributions.
+- d) World model can be finetuned.
 
 ---
 
@@ -367,13 +367,7 @@ How do Physics-Informed Neural Networks (PINNs) incorporate known biological and
 
 ---
 
-### Question 27: Reinforcement Learning in Biological Systems
-In a biological reinforcement learning framework (e.g., automated bioreactor control or dynamic drug dosing policies), what represents the **agent**, the **action**, and the **reward**?
+### Question 27: Reinforcement Learning in Biological Systems (free text)
+Imagine a situation in which a biological reinforcement learning framework would work, and describe what represents the **agent**, the **action**, the **reward** and the **environment** in this case?
 
-- a) Agent: the petri dish; Action: gene expression readout; Reward: laboratory electricity consumption.
-
-- b) Agent: the neural controller/policy; Action: environmental intervention (e.g., altering nutrient flow or temperature); Reward: numerical signal indicating system performance (e.g., target cell viability or biomass yield).
-
-- c) Agent: the training loss function; Action: weight backpropagation; Reward: total number of epochs completed.
-
-- d) Agent: the patient; Action: medical appointment scheduling; Reward: hospital billing documentation.
+____________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________
