@@ -168,6 +168,15 @@ p { margin: 0 0 16px; }
 .card:hover { box-shadow: var(--shadow); transform: translateY(-2px); transition: .2s ease; }
 .card p { color: var(--muted); }
 .card .card-link { display: inline-block; margin-top: 10px; font-weight: 750; }
+.test-card-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; max-width: 980px; }
+.test-card { min-height: 365px; }
+.test-card-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 22px; }
+.test-card-top .status { margin-bottom: 0; }
+.test-card-format { color: var(--muted); font-size: .82rem; font-weight: 750; }
+.test-card .meta-row { margin-top: 6px; }
+.test-card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: auto; padding-top: 28px; }
+.test-card-actions .card-link { margin-top: 0; }
+.tests-note { max-width: 980px; margin-top: 32px; }
 .week-number { color: var(--blue); font-size: .78rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
 .status { display: inline-block; margin-bottom: 17px; padding: 4px 9px; border-radius: 999px; color: var(--blue-dark); background: #e7effb; font-size: .72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; }
 .status.planned { color: #765b15; background: #fff2c8; }
@@ -278,6 +287,7 @@ code { padding: 2px 5px; border-radius: 5px; background: #eaf1fb; color: var(--b
   .hero { margin-top: 32px; }
   .hero-figure { min-height: 230px; }
   .card-grid { grid-template-columns: 1fr; }
+  .test-card-grid { grid-template-columns: 1fr; }
   .section-heading { align-items: flex-start; flex-direction: column; }
   .week-navigation { grid-template-columns: 1fr; justify-items: start; }
   .week-nav-link:last-child { justify-self: start; }
