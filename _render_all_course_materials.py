@@ -5,6 +5,8 @@ from __future__ import annotations
 import shutil
 import subprocess
 import tempfile
+import json
+import re
 from html import escape
 from pathlib import Path
 from urllib.parse import quote
@@ -126,6 +128,206 @@ WEEK_IMAGES = {
     12: ("assets/weeks/week12.jpg", "Petri dish image for deployment and edge AI"),
     13: ("assets/weeks/week13.jpg", "Microscopy orthogonal projection"),
 }
+
+
+def parse_quiz_questions(source: Path) -> list[dict]:
+    """Read the full QA Markdown and return data for the interactive quiz."""
+    text = source.read_text(encoding="utf-8")
+    questions = []
+    for block in re.split(r"\n---\s*\n", text):
+        header = re.search(r"^### Question \d+: (.+)$", block, flags=re.MULTILINE)
+        if not header:
+            continue
+        lines = [line.rstrip() for line in block.splitlines()]
+        header_index = next(i for i, line in enumerate(lines) if line.startswith("### Question "))
+        question_lines = []
+        options = []
+        for line in lines[header_index + 1:]:
+            option = re.match(r"^- ([a-d])\) (.*)$", line)
+            if option:
+                options.append([option.group(1), option.group(2).strip()])
+            elif line.startswith("**Correct Answer**:"):
+                break
+            elif line.strip() and not question_lines:
+                question_lines.append(line.strip())
+
+        correct_match = re.search(r"\*\*Correct Answer\*\*:\s*\*\*([^*]+)\*\*", block)
+        explanation_match = re.search(
+            r"\*\*Explanation\*\*:\s*(.*?)(?=\n\s*\Z)",
+            block,
+            flags=re.DOTALL,
+        )
+        if not correct_match or not options:
+            continue
+        explanation = explanation_match.group(1).strip() if explanation_match else "Review the explanation in the course quiz notes."
+        explanation = re.sub(r"\s+", " ", explanation)
+        questions.append(
+            {
+                "topic": next((line[3:].strip() for line in lines if line.startswith("## ")), "Course review"),
+                "question": " ".join(question_lines),
+                "options": options,
+                "correct": correct_match.group(1).strip(),
+                "explanation": explanation,
+            }
+        )
+    if len(questions) != 27:
+        raise ValueError(f"Expected 27 quiz questions, found {len(questions)}")
+    return questions
+
+
+def render_quiz() -> None:
+    source = ROOT / "machine-learning-in-biosciences-quiz-qa.md"
+    if not source.exists():
+        raise FileNotFoundError(f"Quiz source not found: {source}")
+    questions = parse_quiz_questions(source)
+    output = """const quizQuestions = %s;\n\n""" % json.dumps(
+        questions, ensure_ascii=False, indent=2
+    )
+    output += r'''const progressLabel = document.querySelector("#quiz-progress");
+const scoreLabel = document.querySelector("#quiz-score");
+const progressBar = document.querySelector("#quiz-progress-bar");
+const topicLabel = document.querySelector("#quiz-topic");
+const questionLabel = document.querySelector("#quiz-heading");
+const optionsContainer = document.querySelector("#quiz-options");
+const feedbackBox = document.querySelector("#quiz-feedback");
+const submitButton = document.querySelector("#quiz-submit");
+const nextButton = document.querySelector("#quiz-next");
+const quizCard = document.querySelector(".quiz-card");
+const summaryCard = document.querySelector("#quiz-summary");
+const summaryTitle = document.querySelector("#quiz-summary-title");
+const summaryText = document.querySelector("#quiz-summary-text");
+const restartButton = document.querySelector("#quiz-restart");
+
+let currentQuestion = 0;
+let score = 0;
+let answered = false;
+let selectedOptions = new Set();
+
+function correctKeys(item) {
+  if (item.correct.toLowerCase() === "all") {
+    return item.options.map(([key]) => key);
+  }
+  return item.correct.split(",").map((key) => key.trim().toLowerCase());
+}
+
+function isMultipleChoice(item) {
+  return correctKeys(item).length > 1;
+}
+
+function renderQuestion() {
+  const item = quizQuestions[currentQuestion];
+  answered = false;
+  selectedOptions = new Set();
+  progressLabel.textContent = `Question ${currentQuestion + 1} of ${quizQuestions.length}`;
+  scoreLabel.textContent = `Score: ${score}`;
+  progressBar.style.width = `${(currentQuestion / quizQuestions.length) * 100}%`;
+  topicLabel.textContent = item.topic;
+  questionLabel.textContent = item.question;
+  optionsContainer.replaceChildren();
+
+  item.options.forEach(([key, text]) => {
+    const option = document.createElement("button");
+    option.type = "button";
+    option.className = "quiz-option";
+    option.dataset.option = key;
+    option.innerHTML = `<span class="quiz-option-key">${key}</span><span></span>`;
+    option.querySelector("span:last-child").textContent = text;
+    option.addEventListener("click", () => {
+      if (isMultipleChoice(item)) {
+        if (selectedOptions.has(key)) {
+          selectedOptions.delete(key);
+          option.classList.remove("is-selected");
+        } else {
+          selectedOptions.add(key);
+          option.classList.add("is-selected");
+        }
+        submitButton.hidden = selectedOptions.size === 0;
+      } else {
+        selectAnswer([key]);
+      }
+    });
+    optionsContainer.appendChild(option);
+  });
+
+  feedbackBox.hidden = true;
+  feedbackBox.replaceChildren();
+  feedbackBox.className = "quiz-feedback";
+  submitButton.hidden = true;
+  nextButton.hidden = true;
+}
+
+function selectAnswer(selected) {
+  if (answered) return;
+  answered = true;
+  const item = quizQuestions[currentQuestion];
+  const expected = correctKeys(item);
+  const chosen = [...new Set(selected)].sort();
+  const isCorrect = chosen.length === expected.length && expected.every((key) => chosen.includes(key));
+  if (isCorrect) score += 1;
+
+  document.querySelectorAll(".quiz-option").forEach((button) => {
+    button.disabled = true;
+    if (expected.includes(button.dataset.option)) button.classList.add("is-correct");
+    if (chosen.includes(button.dataset.option) && !expected.includes(button.dataset.option)) {
+      button.classList.add("is-incorrect");
+    }
+  });
+
+  const heading = document.createElement("strong");
+  heading.textContent = isCorrect ? "Correct" : "Not quite";
+  feedbackBox.appendChild(heading);
+
+  const comment = document.createElement("p");
+  comment.textContent = item.explanation;
+  feedbackBox.appendChild(comment);
+
+  if (!isCorrect) {
+    const answer = document.createElement("p");
+    answer.innerHTML = `<strong>Correct answer:</strong> ${expected.join(", ")}`;
+    feedbackBox.appendChild(answer);
+  }
+
+  feedbackBox.classList.add(isCorrect ? "is-success" : "is-error");
+  feedbackBox.hidden = false;
+  scoreLabel.textContent = `Score: ${score}`;
+  submitButton.hidden = true;
+  nextButton.textContent = currentQuestion === quizQuestions.length - 1 ? "See result" : "Next question";
+  nextButton.hidden = false;
+}
+
+function showSummary() {
+  quizCard.hidden = true;
+  summaryCard.hidden = false;
+  progressBar.style.width = "100%";
+  summaryTitle.textContent = `${score} out of ${quizQuestions.length}`;
+  summaryText.textContent = score === quizQuestions.length
+    ? "Excellent work. You completed the full test."
+    : "Review the explanations and try again.";
+}
+
+submitButton.addEventListener("click", () => selectAnswer([...selectedOptions]));
+nextButton.addEventListener("click", () => {
+  if (currentQuestion === quizQuestions.length - 1) {
+    showSummary();
+    return;
+  }
+  currentQuestion += 1;
+  renderQuestion();
+  questionLabel.focus();
+});
+
+restartButton.addEventListener("click", () => {
+  currentQuestion = 0;
+  score = 0;
+  quizCard.hidden = false;
+  summaryCard.hidden = true;
+  renderQuestion();
+});
+
+renderQuestion();
+'''
+    (SITE / "assets" / "preparatory-quiz.js").write_text(output, encoding="utf-8")
+    print(f"Rendered full quiz: {len(questions)} questions")
 
 
 def url_path(path: Path) -> str:
@@ -312,6 +514,8 @@ def generate_week_page(week: int, lecture: dict | None, notebooks: list[dict]) -
 def main() -> None:
     if not SOFFICE.exists():
         raise FileNotFoundError(f"LibreOffice was not found at {SOFFICE}")
+
+    render_quiz()
 
     lectures = {}
     for source in sorted((ROOT / "lectures").glob("week*/**/*")):

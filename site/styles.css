@@ -252,6 +252,7 @@ p { margin: 0 0 16px; }
 .quiz-options { display: grid; gap: 12px; margin-top: 28px; }
 .quiz-option { width: 100%; display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: center; padding: 15px 17px; border: 1px solid var(--line); border-radius: 14px; color: var(--ink); background: white; text-align: left; font: inherit; line-height: 1.45; cursor: pointer; transition: border-color .15s ease, background .15s ease, transform .15s ease; }
 .quiz-option:hover:not(:disabled) { border-color: var(--blue); background: #f3f7fd; transform: translateY(-1px); }
+.quiz-option.is-selected { border-color: var(--yellow); background: #fff9dc; }
 .quiz-option:focus-visible, .quiz-next:focus-visible { outline: 3px solid rgba(244,200,77,.75); outline-offset: 3px; }
 .quiz-option:disabled { cursor: default; }
 .quiz-option-key { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; color: var(--blue-dark); background: #e7effb; font-weight: 800; text-transform: uppercase; }

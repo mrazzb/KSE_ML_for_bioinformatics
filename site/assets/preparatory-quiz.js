@@ -1,105 +1,651 @@
 const quizQuestions = [
   {
-    topic: "Neural networks",
-    question: "When using PyTorch's nn.CrossEntropyLoss for multi-class classification, what should the final linear layer normally return?",
-    options: [
-      ["a", "Raw, unnormalized logits for each class."],
-      ["b", "Probabilities after an explicit nn.Softmax() layer."],
-      ["c", "A single scalar containing the predicted class index."],
-      ["d", "Binary labels encoded as strings."]
+    "topic": "Week 6: Neural Network Essentials",
+    "question": "In the context of iterative neural network optimization, what is the precise definition of one epoch?",
+    "options": [
+      [
+        "a",
+        "The processing of exactly one mini-batch of samples through forward and backward passes."
+      ],
+      [
+        "b",
+        "A single forward pass through the network without computing gradients or updating weights."
+      ],
+      [
+        "c",
+        "One complete pass through the entire training dataset where every batch is processed once."
+      ],
+      [
+        "d",
+        "The computation of a single gradient scalar value for an individual weight parameter."
+      ]
     ],
-    correct: "a",
-    explanation: "nn.CrossEntropyLoss applies the required log-softmax operation internally in a numerically stable way. The model should therefore return raw logits.",
-    feedback: {
-      b: "Softmax is already included inside CrossEntropyLoss; applying it first is unnecessary and can reduce numerical stability.",
-      c: "The final layer must provide one score per class, not a single already-decided class index.",
-      d: "Class labels should be represented as integer targets or another supported encoded format, not strings returned by the model."
-    }
+    "correct": "c",
+    "explanation": "In stochastic gradient descent and mini-batch optimization, a batch refers to a subset of data processed together to compute an update, and an iteration is a single parameter update step. An epoch is strictly defined as one complete cycle through the entire training dataset, comprising $\\lceil N / B \\rceil$ iterations, where $N$ is total sample size and $B$ is batch size."
   },
   {
-    topic: "Computer vision",
-    question: "What does Intersection over Union (IoU) measure when evaluating an object-detection prediction?",
-    options: [
-      ["a", "The ratio of correctly classified pixels to all image pixels."],
-      ["b", "The overlap between a predicted bounding box and a ground-truth bounding box."],
-      ["c", "The number of convolutional filters used by the detector."],
-      ["d", "I dont know."]
+    "topic": "Course review",
+    "question": "An artificial neuron in a dense layer consists of which of the following computational components? *(Select all that apply)*",
+    "options": [
+      [
+        "a",
+        "Input values multiplied by learned scalar weights."
+      ],
+      [
+        "b",
+        "A bias term that shifts the activation threshold independently of inputs."
+      ],
+      [
+        "c",
+        "A linear summation or transfer function combining weighted inputs and bias."
+      ],
+      [
+        "d",
+        "An activation function introducing an identity or nonlinear mapping."
+      ]
     ],
-    correct: "b",
-    explanation: "IoU is the area of intersection divided by the area of union of two boxes. It measures how closely a predicted localization matches the annotated object.",
-    feedback: {
-      a: "Pixel accuracy evaluates segmentation or pixel classification, not bounding-box overlap.",
-      c: "The number of filters describes model architecture and does not measure localization quality.",
-      d: "Thats bad."
-    }
+    "correct": "a, b, c, d",
+    "explanation": "Mathematically, a standard artificial neuron computes an affine transformation $z = \\sum_{i=1}^{p} w_i x_i + b = \\mathbf{w}^T \\mathbf{x} + b$, where $\\mathbf{w}$ represents learned synaptic weights, $\\mathbf{x}$ denotes input features, and $b$ is the bias offset. This sum passes through an activation function $\\varphi(z)$ to produce output activation $a$. Without bias $b$, the decision boundary is rigidly constrained to pass through the origin."
   },
   {
-    topic: "Sequence models",
-    question: "Why can an LSTM preserve useful information over longer sequences than a basic recurrent neural network?",
-    options: [
-      ["a", "It replaces all sequential computation with a fixed PCA projection."],
-      ["b", " It removes the need for a loss function during training."],
-      ["c", "It guarantees that every token receives the same hidden-state vector."],
-      ["d", "It uses gated updates that regulate what information is forgotten, stored, and exposed."]
+    "topic": "Course review",
+    "question": "What is the primary theoretical and functional role of the Rectified Linear Unit (ReLU) activation function in a Multilayer Perceptron (MLP)?",
+    "options": [
+      [
+        "a",
+        "It introduces an element-wise nonlinear transformation that allows stacked layers to learn non-convex decision boundaries."
+      ],
+      [
+        "b",
+        "It normalizes incoming feature distributions to have zero mean and unit variance."
+      ],
+      [
+        "c",
+        "It eliminates the need for backpropagation by analytically computing global loss minima."
+      ],
+      [
+        "d",
+        "It dynamically rescales tabular feature vectors into spatial 2D pixel coordinates."
+      ]
     ],
-    correct: "d",
-    explanation: "LSTM forget, input, and output gates control information flow through the cell state and hidden state. This helps preserve useful information during long sequences.",
-    feedback: {
-      a: "PCA is a dimensionality-reduction method and does not provide the recurrent memory mechanism of an LSTM.",
-      c: "LSTM hidden states are input- and history-dependent; the same vector is not assigned to every token.",
-      b: "LSTMs still require a task-specific loss function and gradient-based training."
-    }
+    "correct": "a",
+    "explanation": "Without nonlinear activation functions, composing multiple linear dense layers simply collapses into a single linear map: $\\mathbf{W}_2(\\mathbf{W}_1 \\mathbf{x} + \\mathbf{b}_1) + \\mathbf{b}_2 = \\mathbf{W}' \\mathbf{x} + \\mathbf{b}'$. Stacked linear perceptrons cannot solve non-linearly separable problems such as the classic XOR problem. ReLU, defined as $f(z) = \\max(0, z)$, introduces piecewise linearity, allowing neural networks to approximate complex nonlinear manifolds."
   },
   {
-    topic: "Graph neural networks",
-    question: "What is the central operation performed during a message-passing layer of a graph neural network?",
-    options: [
-      ["a", "It sorts all nodes alphabetically before fitting a linear model."],
-      ["b", "It aggregates information from neighboring nodes and combines it with the node's current representation."],
-      ["c", "It converts every graph into an unrelated image before training."],
-      ["d", "It removes all edges so that every node is treated independently."]
+    "topic": "Course review",
+    "question": "When training a multi-class classification neural network using PyTorch's `nn.CrossEntropyLoss`, what should the final layer of the network output?",
+    "options": [
+      [
+        "a",
+        "Normalized probability distributions generated by an explicit `nn.Softmax()` layer."
+      ],
+      [
+        "b",
+        "Raw, unnormalized logits directly from a linear projection layer."
+      ],
+      [
+        "c",
+        "Discrete one-hot encoded binary vectors representing predicted class categories."
+      ],
+      [
+        "d",
+        "Calibrated scalar confidence percentages scaled between 0 and 100."
+      ]
     ],
-    correct: "b",
-    explanation: "A message-passing layer updates each node using features from its local neighborhood, followed by a learnable transformation and usually a nonlinear activation.",
-    feedback: {
-      a: "Node ordering is not the basis of graph learning; the connectivity structure determines the neighborhood.",
-      c: "A graph neural network operates directly on graph nodes, edges and features; conversion to an unrelated image is not required.",
-      d: "Removing all edges would eliminate the neighborhood information that message passing is designed to use."
-    }
+    "correct": "b",
+    "explanation": "PyTorch's `nn.CrossEntropyLoss` combines `nn.LogSoftmax()` and `nn.NLLLoss()` (negative log-likelihood loss) into a single, numerically stable module. Applying an explicit Softmax function prior to `nn.CrossEntropyLoss` leads to double normalization and numerical instability caused by vanishing gradients in extreme probability regimes."
   },
   {
-    topic: "Cheminformatics and QSAR",
-    question: "Why is a scaffold split useful when evaluating a model intended to generalize to chemically novel compounds?",
-    options: [
-      ["a", "It places structurally related molecular scaffolds in both training and test sets to maximize random similarity."],
-      ["b", "It separates compounds according to core chemical structures, making the test set more representative of novel scaffolds."],
-      ["c", "It removes all molecules containing rings before model training."],
-      ["d", "It guarantees that every molecular descriptor has a Gaussian distribution."]
+    "topic": "Course review",
+    "question": "How does dropout function during the training phase of a deep neural network?",
+    "options": [
+      [
+        "a",
+        "It permanently prunes redundant model weights based on magnitude thresholding."
+      ],
+      [
+        "b",
+        "It randomly zeros out a stochastically sampled fraction of neuron activations on each forward pass."
+      ],
+      [
+        "c",
+        "It increases batch size dynamically whenever validation loss stops decreasing."
+      ],
+      [
+        "d",
+        "It penalizes large parameter values by adding an $L_2$ norm penalty directly to the loss function."
+      ]
     ],
-    correct: "b",
-    explanation: "Scaffold splitting reduces structural overlap between training and test sets and better tests extrapolation to new chemical series.",
-    feedback: {
-      a: "Mixing related scaffolds across splits increases structural similarity and can make evaluation overly optimistic.",
-      c: "Scaffold splitting does not remove ring-containing molecules; it groups compounds according to their core structures.",
-      d: "The split strategy does not guarantee any particular statistical distribution for molecular descriptors."
-    }
+    "correct": "b",
+    "explanation": "Dropout is an architectural regularization technique that randomly deactivates a user-defined fraction $p$ of hidden unit activations during each training step. This prevents co-adaptation among neurons, compelling the network to learn robust, distributed representations. In contrast, weight decay adds an $L_2$ penalty to parameter weights, while pruning permanently discards weights after training."
   },
   {
-    topic: "Multimodal fusion",
-    question: "Which statement correctly distinguishes early fusion from late fusion?",
-    options: [
-      ["a", "Early fusion combines feature representations before prediction, whereas late fusion combines outputs from separate modality-specific models."],
-      ["b", "Early fusion can only use images, whereas late fusion can only use gene-expression data."],
-      ["c", "Late fusion requires all modalities to have identical numbers of input features."],
-      ["d", "XGboost"]
+    "topic": "Week 7: Computer Vision and Bioimage Analysis",
+    "question": "Which of the following parameters directly effect the spatial dimensions and operations of a 2D convolutional layer? *(Select all that apply)*",
+    "options": [
+      [
+        "a",
+        "Kernel (filter) size ($K \\times K$)."
+      ],
+      [
+        "b",
+        "Stride ($S$)."
+      ],
+      [
+        "c",
+        "Zero-padding ($P$)."
+      ],
+      [
+        "d",
+        "Number of output filters/channels ($C_{out}$)."
+      ]
     ],
-    correct: "a",
-    explanation: "Early fusion combines modality features before prediction. Late fusion trains separate modality-specific predictors and combines their probabilities or decisions at the end.",
-    feedback: {
-      b: "Both early and late fusion can combine images, expression, molecular, clinical and other modalities.",
-      c: "Late-fusion models can use different feature dimensions because each modality has its own model.",
-      d: "Both approaches are commonly used in supervised learning when labels are available. Xgboost????."
-    }
+    "correct": "a, b, c, d",
+    "explanation": "The spatial output dimensions of a 2D convolution are computed via the formula $H_{out} = \\lfloor (H_{in} + 2P - K) / S \\rfloor + 1$. Kernel size determines the receptive patch, stride controls spatial subsampling, padding dictates border boundary preservation, and the channel count determines the number of distinct spatial feature detectors learned."
+  },
+  {
+    "topic": "Course review",
+    "question": "Why is data augmentation widely adopted in deep learning workflows for bioimaging and microscopy?",
+    "options": [
+      [
+        "a",
+        "It artificially increases training diversity by applying label-preserving geometric and photometric perturbations."
+      ],
+      [
+        "b",
+        "It guarantees zero generalization gap between in-distribution and out-of-distribution microscope cohorts."
+      ],
+      [
+        "c",
+        "It replaces the requirement for independent biological validation and test sets."
+      ],
+      [
+        "d",
+        "It systematically alters biological ground-truth phenotypes to expose the network to random noise."
+      ]
+    ],
+    "correct": "a",
+    "explanation": "Biological image datasets frequently suffer from small sample sizes due to the expense and difficulty of manual expert annotation. Augmentations such as random rotations, flips, subtle contrast variations, and crops create realistic biological variations without altering ground-truth labels. However, augmentations must respect experimental physics—for instance, arbitrary vertical flips are appropriate for isotropic floating cells but may invalidate polarized tissue morphology."
+  },
+  {
+    "topic": "Course review",
+    "question": "In  object detection models how is model performance conventionally quantified?",
+    "options": [
+      [
+        "a",
+        "Solely through Pixel Accuracy across the entire background canvas."
+      ],
+      [
+        "b",
+        "Using Mean Average Precision (mAP) computed across predefined Intersection over Union (IoU) overlap thresholds."
+      ],
+      [
+        "c",
+        "By calculating Root Mean Squared Error (RMSE) on bounding box corner coordinates."
+      ],
+      [
+        "d",
+        "Through Pearson correlation between total image luminescence and ground-truth counts."
+      ]
+    ],
+    "correct": "b",
+    "explanation": "Object detection requires evaluating both spatial localization and categorical recognition. Localization accuracy is quantified by Intersection over Union ($\\text{IoU} = \\frac{\\text{Area of Overlap}}{\\text{Area of Union}}$). A predicted bounding box is designated a True Positive if its IoU with a ground-truth object exceeds a threshold (typically 0.50, denoted as $\\text{mAP}_{50}$). The precision-recall curve across varying confidence thresholds is then integrated into Average Precision (AP), averaged across classes."
+  },
+  {
+    "topic": "Course review",
+    "question": "What is the characteristic output format produced by an instance segmentation architecture (such as Cellpose or Mask R-CNN) applied to microscopy images?",
+    "options": [
+      [
+        "a",
+        "A single global scalar indicating the estimated total biomass density."
+      ],
+      [
+        "b",
+        "A single categorical mask where all foreground objects share an identical class integer label."
+      ],
+      [
+        "c",
+        "Pixel-level binary masks uniquely identifying and separating each individual object instance."
+      ],
+      [
+        "d",
+        "A set of unaligned 1D frequency spectrum vectors corresponding to Fourier transforms."
+      ]
+    ],
+    "correct": "c",
+    "explanation": "While semantic segmentation assigns a categorical label to each pixel (e.g., labeling all pixels belonging to any cell as \"1\" and background as \"0\"), instance segmentation delineates individual objects, assigning unique instance masks (e.g., Cell 1, Cell 2, Cell 3) so that touching or overlapping cells are resolved into distinct biological entities."
+  },
+  {
+    "topic": "Week 8: Sequence Models and Biological Foundation Models",
+    "question": "What core computational role is performed by the hidden state vector $\\mathbf{h}_t$ in a Recurrent Neural Network (RNN) when processing biological sequences?",
+    "options": [
+      [
+        "a",
+        "It stores a compressed, sequential summary of all tokens observed from the start of the sequence up to position $t$."
+      ],
+      [
+        "b",
+        "It replaces the input token vocabulary with pre-computed BLOSUM substitution matrices."
+      ],
+      [
+        "c",
+        "It computes global multi-head self-attention simultaneously across all future amino acid residues."
+      ],
+      [
+        "d",
+        "It functions as a static, non-trainable lookup table storing GC-content percentages."
+      ]
+    ],
+    "correct": "a",
+    "explanation": "An RNN updates its hidden state recurrently using the equation $\\mathbf{h}_t = f(\\mathbf{W}_x \\mathbf{x}_t + \\mathbf{W}_h \\mathbf{h}_{t-1} + \\mathbf{b})$. The state vector $\\mathbf{h}_t$ acts as internal memory that aggregates contextual information from historical sequence positions $1, \\dots, t$. However, recurrent transitions through repeated matrix multiplications create the recurrent bottleneck and susceptibility to vanishing gradients over long sequences."
+  },
+  {
+    "topic": "Course review",
+    "question": "Which three specialized gating mechanisms allow an LSTM unit to mitigate vanishing gradients and regulate long-range dependencies along its dedicated cell state pathway?",
+    "options": [
+      [
+        "a",
+        "Compression gate, Expansion gate, and Pruning gate."
+      ],
+      [
+        "b",
+        "Forget gate, Input gate, and Output gate."
+      ],
+      [
+        "c",
+        "Spatial gate, Temporal gate, and Cross-entropy gate."
+      ],
+      [
+        "d",
+        "Convolutional gate, Recurrent gate, and Pooling gate."
+      ]
+    ],
+    "correct": "b",
+    "explanation": "LSTMs incorporate an additive cell state pathway $\\mathbf{c}_t$ regulated by three sigmoid gates ($\\sigma \\in [0, 1]$): 1. **Forget gate** ($\\mathbf{f}_t$): Decides what information to purge from the previous cell state $\\mathbf{c}_{t-1}$. 2. **Input gate** ($\\mathbf{i}_t$): Determines which new candidate states ($\\tilde{\\mathbf{c}}_t$) to write into memory. 3. **Output gate** ($\\mathbf{o}_t$): Controls which components of the updated cell state are exposed as the hidden state $\\mathbf{h}_t$."
+  },
+  {
+    "topic": "Course review",
+    "question": "What is a learned embedding in deep biological sequence modeling (such as DNA, RNA, or protein representations)?",
+    "options": [
+      [
+        "a",
+        "A sparse, high-dimensional vector with exactly one non-zero entry equal to one."
+      ],
+      [
+        "b",
+        "A dense, continuous numerical vector that captures functional and semantic relationships between tokens in a learned geometric space."
+      ],
+      [
+        "c",
+        "An immutable ASCII character mapping that converts fasta sequences into XML tags."
+      ],
+      [
+        "d",
+        "A physical microscope slide mounting medium used to stabilize tissue specimens during imaging."
+      ]
+    ],
+    "correct": "b",
+    "explanation": "In contrast to one-hot encodings, which are high-dimensional, sparse, and equidistant (assuming zero prior similarity between tokens), learned embeddings project discrete tokens (nucleotides, amino acids, or $k$-mers) into continuous, lower-dimensional vector spaces ($\\mathbb{R}^d$). In this space, geometric proximity reflects evolutionary, biochemical, or functional relatedness."
+  },
+  {
+    "topic": "Course review",
+    "question": "In biological transfer learning, what does it mean to \"freeze\" an encoder (e.g., an ESM-2 protein language model backbone)?",
+    "options": [
+      [
+        "a",
+        "Halting execution by storing model weights on deep-freeze solid-state archival drives."
+      ],
+      [
+        "b",
+        "Setting the encoder parameters as non-trainable constants, preventing gradient updates while extracting static representations for a lightweight downstream head."
+      ],
+      [
+        "c",
+        "Quantizing model weights from 32-bit floating point down to 1-bit binary representations."
+      ],
+      [
+        "d",
+        "Discarding all model weights and reinitializing the entire architecture with Gaussian noise."
+      ]
+    ],
+    "correct": "b",
+    "explanation": "Freezing an encoder sets `requires_grad = False` on its parameter tensors. During downstream fine-tuning, inputs are passed through the frozen backbone to extract rich contextual embeddings, and only the weights of a lightweight task-specific head (such as a logistic regressor or small MLP) are updated. This saves substantial compute and prevents catastrophic forgetting when fine-tuning on small experimental datasets."
+  },
+  {
+    "topic": "Course review",
+    "question": "What is objectively the single \"best\" computer vision model for all biological image tasks?",
+    "options": [
+      [
+        "a",
+        "YOLO."
+      ],
+      [
+        "b",
+        "ResNet."
+      ],
+      [
+        "c",
+        "XGBoost."
+      ],
+      [
+        "d",
+        "ChaеGPT."
+      ]
+    ],
+    "correct": "all",
+    "explanation": "In bioimaging, model selection is governed by the specific analytical question and data format. Image-level phenotype screening requires whole-image classification (e.g., ResNet, ViT); high-throughput organism or colony counting requires bounding-box detection (e.g., YOLO); and precise morphometric or subcellular measurements require semantic or instance segmentation (e.g., U-Net, Cellpose). Claiming one architecture is universally superior ignores task constraints and experimental design."
+  },
+  {
+    "topic": "Week 9: Graph Neural Networks (GNNs)",
+    "question": "When representing biological systems as graphs $G = (V, E)$, which of the following biological entities can be represented as nodes ($V$)? *(Select all that apply)*",
+    "options": [
+      [
+        "a",
+        "Individual atoms in a small-molecule drug candidate."
+      ],
+      [
+        "b",
+        "Proteins within an intracellular physical interaction network (PPI)."
+      ],
+      [
+        "c",
+        "Individual cells in a spatial transcriptomics multiplexed tissue slice."
+      ],
+      [
+        "d",
+        "Distinct anatomical brain regions in a functional connectome."
+      ]
+    ],
+    "correct": "a, b, c, d",
+    "explanation": "Graphs provide an expressive data abstraction where entities of any scale can be formulated as nodes with corresponding attribute vectors $\\mathbf{x}_v \\in \\mathbb{R}^d$: atoms in cheminformatics, proteins in interactomes, individual cells characterized by gene-expression vectors in spatial biology, or macroscopic brain regions in neuroimaging."
+  },
+  {
+    "topic": "Course review",
+    "question": "In biological graph modeling, what does an edge ($E$) formally represent? *(Select all that apply)*",
+    "options": [
+      [
+        "a",
+        "A covalent chemical bond connecting two atoms in a molecular graph."
+      ],
+      [
+        "b",
+        "A physical binding interaction or regulatory control relationship between two proteins."
+      ],
+      [
+        "c",
+        "Spatial adjacency or cellular contact within a segmented histology specimen."
+      ],
+      [
+        "d",
+        "The loss function value calculated during network backpropagation."
+      ]
+    ],
+    "correct": "a, b, c",
+    "explanation": "Edges represent pairwise relational dependencies between nodes. They may be directed or undirected, unweighted or weighted, and may carry edge feature vectors $\\mathbf{e}_{uv} \\in \\mathbb{R}^k$ (such as bond order, aromaticity, physical distance, or interaction confidence). Option (d) describes an optimization metric, not a graph topological connection."
+  },
+  {
+    "topic": "Course review",
+    "question": "What is the core mechanism of \"message passing\" across graph convolutional layers?",
+    "options": [
+      [
+        "a",
+        "Transmitting model weights across distributed GPU clusters during data-parallel training."
+      ],
+      [
+        "b",
+        "Updating a node's feature representation by aggregating incoming message vectors from its topological neighbors and combining them with its own state."
+      ],
+      [
+        "c",
+        "Converting 2D molecular graph structures directly into 1D FASTA protein strings."
+      ],
+      [
+        "d",
+        "Routing tabular training samples into held-out validation folds based on patient metadata."
+      ]
+    ],
+    "correct": "b",
+    "explanation": "Message passing operates via three canonical phases: 1. **Message**: $\\mathbf{m}_{uv}^{(k)} = \\text{MSG}\\left(\\mathbf{h}_u^{(k-1)}, \\mathbf{h}_v^{(k-1)}, \\mathbf{e}_{uv}\\right)$ 2. **Aggregate**: $\\mathbf{m}_v^{(k)} = \\bigoplus_{u \\in \\mathcal{N}(v)} \\mathbf{m}_{uv}^{(k)}$, using permutation-invariant aggregators (e.g., $\\sum, \\text{mean}, \\max$) 3. **Update**: $\\mathbf{h}_v^{(k)} = \\text{UPDATE}\\left(\\mathbf{h}_v^{(k-1)}, \\mathbf{m}_v^{(k)}\\right)$ Staking $k$ message-passing layers expands each node's receptive field to its $k$-hop topological neighborhood."
+  },
+  {
+    "topic": "Course review",
+    "question": "Why does the Graph Isomorphism Network (GIN) employ sum aggregation rather than the degree-normalized mean aggregation used by Graph Convolutional Networks (GCN)?",
+    "options": [
+      [
+        "a",
+        "Sum aggregation guarantees that node embedding vectors never exceed unit magnitude."
+      ],
+      [
+        "b",
+        "Mean aggregation normalizes neighborhood size but loses multiset information, making distinct multiset neighborhoods appear identical."
+      ],
+      [
+        "c",
+        "Sum aggregation eliminates the need for activation functions and multi-layer perceptrons."
+      ],
+      [
+        "d",
+        "GCN normalized aggregation fails when applied to molecular graphs containing fewer than ten atoms."
+      ]
+    ],
+    "correct": "b",
+    "explanation": "As proven by Xu et al. (2019), mean and max aggregators cannot distinguish between neighborhoods with identical feature proportions but different node counts (e.g., a neighborhood with two features $[1, 1]$ yields the exact same mean of $1$ as a neighborhood with four features $[1, 1, 1, 1]$). Sum aggregation preserves multiset cardinality, enabling GIN to achieve maximal discriminative power equivalent to the Weisfeiler-Lehman (1-WL) graph isomorphism test."
+  },
+  {
+    "topic": "Week 10: Cheminformatics, Descriptors, and QSAR",
+    "question": "In cheminformatics and quantitative structure-activity relationship (QSAR) modeling, what is a molecular descriptor?",
+    "options": [
+      [
+        "a",
+        "A written laboratory notebook narrative summarizing an organic synthesis protocol."
+      ],
+      [
+        "b",
+        "A numerical feature calculated from a molecular representation that translates chemical constitution and geometry into quantitative inputs for ML models."
+      ],
+      [
+        "c",
+        "The trade name assigned to an approved small-molecule therapeutic."
+      ],
+      [
+        "d",
+        "A list of hyperparameter settings used when compiling an XGBoost regressor."
+      ]
+    ],
+    "correct": "b",
+    "explanation": "Molecular descriptors are mathematical representations that convert chemical structures into numerical feature vectors. They span 1D constitutional metrics (molecular weight, atom counts), 2D topological indices (Wiener index, E-state, TPSA), 3D geometric properties (radius of gyration, surface area), and 4D dynamic ensemble trajectories."
+  },
+  {
+    "topic": "Course review",
+    "question": "What is the primary purpose and format of an extended connectivity molecular fingerprint (e.g., Morgan / ECFP)?",
+    "options": [
+      [
+        "a",
+        "Measuring the optical density of a liquid compound across visible light wavelengths."
+      ],
+      [
+        "b",
+        "Encoding the presence, absence, or counts of local circular atom neighborhoods into a fixed-length bit or count vector."
+      ],
+      [
+        "c",
+        "Storing exact 3D Cartesian coordinates for all electron orbitals in an atomic lattice."
+      ],
+      [
+        "d",
+        "Translating amino acid sequences into corresponding messenger RNA codons."
+      ]
+    ],
+    "correct": "b",
+    "explanation": "Circular fingerprints such as Morgan / ECFP (Extended Connectivity Fingerprints) decompose a molecular graph into radial atom environments centered at each atom up to radius $r$. Each distinct structural fragment is hashed into an integer index within a fixed-length vector (e.g., 1024 or 2048 bits), where bits indicate the presence or frequency of specific substructural motifs."
+  },
+  {
+    "topic": "Course review",
+    "question": "In small-molecule drug discovery and QSAR modeling, when should a **scaffold split** be selected over a standard random train/test split?",
+    "options": [
+      [
+        "a",
+        "When the goal is to evaluate model generalization to novel chemical scaffolds that share minimal structural overlap with the training library."
+      ],
+      [
+        "b",
+        "When maximizing test set performance metrics is the only criterion for project funding."
+      ],
+      [
+        "c",
+        "When training data contains fewer than ten chemical compounds."
+      ],
+      [
+        "d",
+        "When the target prediction task is an image classification problem."
+      ]
+    ],
+    "correct": "a",
+    "explanation": "Random splitting of chemical libraries can result in \"analog leakage,\" where closely related synthetic analogs from the same medicinal chemistry series are split across train and test sets. This yields overly optimistic validation metrics that fail to predict real-world lead discovery performance. Scaffold splitting clusters molecules by core Bemis-Murcko scaffolds and places entire scaffold families into either train or test, rigorously assessing generalization to genuinely novel chemical space."
+  },
+  {
+    "topic": "Week 11: Multimodal Learning and Multi-Omics Integration",
+    "question": "How is an **early fusion** pipeline constructed when integrating multiple biological data modalities (e.g., transcriptomics and proteomics)?",
+    "options": [
+      [
+        "a",
+        "Separate models are trained independently for each modality, and their final class predictions are averaged."
+      ],
+      [
+        "b",
+        "Raw or preprocessed feature representations from each modality are concatenated into a single joint vector before feeding into a predictive model."
+      ],
+      [
+        "c",
+        "Only the primary modality is trained, while secondary modalities are discarded during the first epoch."
+      ],
+      [
+        "d",
+        "Data modalities are sequentially projected onto text tokens for autoregressive decoding."
+      ]
+    ],
+    "correct": "b",
+    "explanation": "In early fusion (feature-level fusion), vectors from multiple modalities (e.g., $X_{\\text{RNA}}$ and $X_{\\text{protein}}$) are concatenated at the input stage: $\\mathbf{x}_{\\text{joint}} = [\\mathbf{x}_1 \\,\\|\\, \\mathbf{x}_2]$. While simple to implement, early fusion is sensitive to dimensional imbalance (e.g., 20,000 genes vs. 100 surface proteins), cross-modal scale discrepancies, and missing modalities."
+  },
+  {
+    "topic": "Course review",
+    "question": "What is the primary architectural difference between **late fusion** and **joint latent fusion**?",
+    "options": [
+      [
+        "a",
+        "Late fusion combines decision outputs from independent modality-specific models, whereas joint latent fusion projects modalities into a shared intermediate latent space before prediction."
+      ],
+      [
+        "b",
+        "Late fusion trains solely on image data, whereas joint latent fusion trains solely on audio signals."
+      ],
+      [
+        "c",
+        "Joint latent fusion concatenates raw inputs at line 1 of the training script, whereas late fusion trains without labels."
+      ],
+      [
+        "d",
+        "Late fusion requires identical input dimensions across all modalities, whereas joint latent fusion does not."
+      ]
+    ],
+    "correct": "a",
+    "explanation": "Late fusion (decision-level fusion) trains dedicated models for each modality independently and aggregates their final outputs (e.g., via weighted averaging, voting, or meta-classification). Joint latent fusion employs modality-specific neural encoders to map heterogeneous inputs into a unified latent space $\\mathbf{z}$, allowing cross-modal interactions and shared representations to be learned prior to final task prediction."
+  },
+  {
+    "topic": "Course review",
+    "question": "What key biological and technical challenges are addressed by deep generative models like **totalVI** (CITE-seq) and **MultiVI** (multiome RNA + ATAC)?",
+    "options": [
+      [
+        "a",
+        "Synthesizing photorealistic whole-slide histology images from clinical text notes."
+      ],
+      [
+        "b",
+        "Jointly modeling distinct measurement distributions (e.g., negative binomial for RNA, mixture models for protein/accessibility) while correcting batch effects and imputing unobserved modalities."
+      ],
+      [
+        "c",
+        "Replacing laboratory sequencers by generating synthetic DNA plasmids in vitro."
+      ],
+      [
+        "d",
+        "Forcing gene-expression counts to strictly follow standard normal Gaussian distributions."
+      ]
+    ],
+    "correct": "b",
+    "explanation": "Single-cell multi-modal assays capture distinct biological layers with unique technical error models (e.g., discrete count overdispersion in RNA-seq vs. background binding noise in antibody-derived tags). Frameworks like totalVI and MultiVI formulate probabilistic latent variable models that model modality-specific likelihoods, decouple technical noise from true biological variance, integrate unpaired or partially missing modalities, and learn unified cellular state embeddings."
+  },
+  {
+    "topic": "Week 12: Efficient Machine Learning and Scientific ML",
+    "question": "What is the primary objective of model **quantization** (e.g., converting FP32 weights to INT8) in edge and high-throughput biological machine learning?",
+    "options": [
+      [
+        "a",
+        "Increasing model parameter capacity by generating 64-bit complex float matrices."
+      ],
+      [
+        "b",
+        "Substantially reducing memory footprint and accelerating inference latency with minimal loss in predictive accuracy."
+      ],
+      [
+        "c",
+        "Eliminating the requirement for testing models on unseen validation cohorts."
+      ],
+      [
+        "d",
+        "Forcing all model predictions to take integer values between 0 and 10."
+      ]
+    ],
+    "correct": "b",
+    "explanation": "Standard neural network training uses 32-bit floating-point precision (FP32). Quantization maps weights and activations to lower bit-width representations (e.g., FP16, INT8). This reduces memory consumption by up to $4\\times$, lowers energy draw, and allows integer arithmetic units on edge devices and GPUs to execute high-throughput inference significantly faster."
+  },
+  {
+    "topic": "Course review",
+    "question": "How do Physics-Informed Neural Networks (PINNs) incorporate known biological and physical governing equations (e.g., reaction-diffusion kinetics or pharmacokinetics ODEs) into neural training?",
+    "options": [
+      [
+        "a",
+        "By adding the residuals of governing differential equations directly to the composite loss function via automatic differentiation."
+      ],
+      [
+        "b",
+        "By hardcoding lookup tables of pre-computed analytical solutions into model memory."
+      ],
+      [
+        "c",
+        "By discarding all experimental measurement data and fitting only synthetic boundary points."
+      ],
+      [
+        "d",
+        "By replacing gradient descent optimization with manual algebraic curve fitting."
+      ]
+    ],
+    "correct": "a",
+    "explanation": "A PINN uses a neural network $\\hat{u}(\\mathbf{x}, t)$ to parameterize the solution to a physical system. Automatic differentiation computes spatial and temporal derivatives (e.g., $\\frac{\\partial \\hat{u}}{\\partial t}$, $\\frac{\\partial^2 \\hat{u}}{\\partial x^2}$). The composite loss function combines measurement data error with physical residuals and boundary conditions: $$\\mathcal{L}_{\\text{total}} = c_d \\mathcal{L}_{\\text{data}} + c_p \\mathcal{L}_{\\text{PDE/ODE}} + c_b \\mathcal{L}_{\\text{boundary}}$$ This penalizes violations of established scientific laws, enabling accurate modeling in low-data regimes."
+  },
+  {
+    "topic": "Course review",
+    "question": "In a biological reinforcement learning framework (e.g., automated bioreactor control or dynamic drug dosing policies), what represents the **agent**, the **action**, and the **reward**?",
+    "options": [
+      [
+        "a",
+        "Agent: the petri dish; Action: gene expression readout; Reward: laboratory electricity consumption."
+      ],
+      [
+        "b",
+        "Agent: the neural controller/policy; Action: environmental intervention (e.g., altering nutrient flow or temperature); Reward: numerical signal indicating system performance (e.g., target cell viability or biomass yield)."
+      ],
+      [
+        "c",
+        "Agent: the training loss function; Action: weight backpropagation; Reward: total number of epochs completed."
+      ],
+      [
+        "d",
+        "Agent: the patient; Action: medical appointment scheduling; Reward: hospital billing documentation."
+      ]
+    ],
+    "correct": "b",
+    "explanation": "In reinforcement learning (RL) applied to cyber-physical and biological systems: - The **Agent** is the learning policy or controller selecting actions based on observed state $\\mathbf{s}_t$. - The **Action** $\\mathbf{a}_t$ is the physical or experimental intervention imposed on the biological environment (e.g., adjusting pump rates, changing media temperature, administering a drug dose). - The **Environment** is the dynamic biological system (cell culture, patient physiology, bioreactor). - The **Reward** $r_{t+1}$ is a scalar feedback signal measuring the desirability of the resulting transition (e.g., maximizing cell growth while minimizing toxicity)."
   }
 ];
 
@@ -110,6 +656,7 @@ const topicLabel = document.querySelector("#quiz-topic");
 const questionLabel = document.querySelector("#quiz-heading");
 const optionsContainer = document.querySelector("#quiz-options");
 const feedbackBox = document.querySelector("#quiz-feedback");
+const submitButton = document.querySelector("#quiz-submit");
 const nextButton = document.querySelector("#quiz-next");
 const quizCard = document.querySelector(".quiz-card");
 const summaryCard = document.querySelector("#quiz-summary");
@@ -120,10 +667,23 @@ const restartButton = document.querySelector("#quiz-restart");
 let currentQuestion = 0;
 let score = 0;
 let answered = false;
+let selectedOptions = new Set();
+
+function correctKeys(item) {
+  if (item.correct.toLowerCase() === "all") {
+    return item.options.map(([key]) => key);
+  }
+  return item.correct.split(",").map((key) => key.trim().toLowerCase());
+}
+
+function isMultipleChoice(item) {
+  return correctKeys(item).length > 1;
+}
 
 function renderQuestion() {
   const item = quizQuestions[currentQuestion];
   answered = false;
+  selectedOptions = new Set();
   progressLabel.textContent = `Question ${currentQuestion + 1} of ${quizQuestions.length}`;
   scoreLabel.textContent = `Score: ${score}`;
   progressBar.style.width = `${(currentQuestion / quizQuestions.length) * 100}%`;
@@ -136,14 +696,29 @@ function renderQuestion() {
     option.type = "button";
     option.className = "quiz-option";
     option.dataset.option = key;
-    option.innerHTML = `<span class="quiz-option-key">${key}</span><span>${text}</span>`;
-    option.addEventListener("click", () => selectAnswer(key));
+    option.innerHTML = `<span class="quiz-option-key">${key}</span><span></span>`;
+    option.querySelector("span:last-child").textContent = text;
+    option.addEventListener("click", () => {
+      if (isMultipleChoice(item)) {
+        if (selectedOptions.has(key)) {
+          selectedOptions.delete(key);
+          option.classList.remove("is-selected");
+        } else {
+          selectedOptions.add(key);
+          option.classList.add("is-selected");
+        }
+        submitButton.hidden = selectedOptions.size === 0;
+      } else {
+        selectAnswer([key]);
+      }
+    });
     optionsContainer.appendChild(option);
   });
 
   feedbackBox.hidden = true;
   feedbackBox.replaceChildren();
   feedbackBox.className = "quiz-feedback";
+  submitButton.hidden = true;
   nextButton.hidden = true;
 }
 
@@ -151,13 +726,17 @@ function selectAnswer(selected) {
   if (answered) return;
   answered = true;
   const item = quizQuestions[currentQuestion];
-  const isCorrect = selected === item.correct;
+  const expected = correctKeys(item);
+  const chosen = [...new Set(selected)].sort();
+  const isCorrect = chosen.length === expected.length && expected.every((key) => chosen.includes(key));
   if (isCorrect) score += 1;
 
   document.querySelectorAll(".quiz-option").forEach((button) => {
     button.disabled = true;
-    if (button.dataset.option === item.correct) button.classList.add("is-correct");
-    if (button.dataset.option === selected && !isCorrect) button.classList.add("is-incorrect");
+    if (expected.includes(button.dataset.option)) button.classList.add("is-correct");
+    if (chosen.includes(button.dataset.option) && !expected.includes(button.dataset.option)) {
+      button.classList.add("is-incorrect");
+    }
   });
 
   const heading = document.createElement("strong");
@@ -165,18 +744,19 @@ function selectAnswer(selected) {
   feedbackBox.appendChild(heading);
 
   const comment = document.createElement("p");
-  comment.textContent = isCorrect ? item.explanation : item.feedback[selected];
+  comment.textContent = item.explanation;
   feedbackBox.appendChild(comment);
 
   if (!isCorrect) {
     const answer = document.createElement("p");
-    answer.innerHTML = `<strong>Correct answer:</strong> ${item.correct}`;
+    answer.innerHTML = `<strong>Correct answer:</strong> ${expected.join(", ")}`;
     feedbackBox.appendChild(answer);
   }
 
   feedbackBox.classList.add(isCorrect ? "is-success" : "is-error");
   feedbackBox.hidden = false;
   scoreLabel.textContent = `Score: ${score}`;
+  submitButton.hidden = true;
   nextButton.textContent = currentQuestion === quizQuestions.length - 1 ? "See result" : "Next question";
   nextButton.hidden = false;
 }
@@ -187,10 +767,11 @@ function showSummary() {
   progressBar.style.width = "100%";
   summaryTitle.textContent = `${score} out of ${quizQuestions.length}`;
   summaryText.textContent = score === quizQuestions.length
-    ? "Excellent work. You got a cat."
-    : "Review the feedback above, then try again and suffer";
+    ? "Excellent work. You completed the full test."
+    : "Review the explanations and try again.";
 }
 
+submitButton.addEventListener("click", () => selectAnswer([...selectedOptions]));
 nextButton.addEventListener("click", () => {
   if (currentQuestion === quizQuestions.length - 1) {
     showSummary();
